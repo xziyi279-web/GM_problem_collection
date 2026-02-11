@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Problems Collection</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .nav-btn {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .problem-container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        .difficulty {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+        }
+
+        .difficulty.easy {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .difficulty.medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .difficulty.hard {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .problem-section {
+            margin-bottom: 30px;
+        }
+
+        .problem-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .math-content {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            margin: 15px 0;
+            line-height: 1.8;
+        }
+
+        .solution {
+            background: #e8f4f8;
+            border-left-color: #17a2b8;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .add-problem-form {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: 'Courier New', monospace;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .preview {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 2px dashed #667eea;
+        }
+
+        .helper-text {
+            color: #666;
+            font-size: 0.9em;
+            font-style: italic;
+            margin-top: 5px;
+        }
+
+        .problem-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .problem-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .problem-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        .delete-btn:hover {
+            background: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📐 Math Problems Collection</h1>
+            <p class="subtitle">Interactive LaTeX Math Problem Repository</p>
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showPage('home')">🏠 Home</button>
+                <button class="nav-btn" onclick="showPage('add')">➕ Add Problem</button>
+                <button class="nav-btn" onclick="showPage('browse')">📚 Browse All</button>
+            </div>
+        </header>
+
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <div class="problem-container">
+                <h2 style="color: #667eea; margin-bottom: 20px;">Welcome!</h2>
+                <p style="line-height: 1.8; color: #555; font-size: 1.1em;">
+                    This website allows you to create, store, and display mathematical problems with their solutions using LaTeX notation.
+                </p>
+                <div style="margin-top: 30px; background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                    <h3 style="color: #333; margin-bottom: 15px;">How to use LaTeX:</h3>
+                    <ul style="line-height: 2; color: #555; margin-left: 30px;">
+                        <li>Inline math: Use <code>\( ... \)</code> or <code>$ ... $</code></li>
+                        <li>Display math: Use <code>\[ ... \]</code> or <code>$$ ... $$</code></li>
+                        <li>Example: <code>\( a^2 + b^2 = c^2 \)</code> renders as \( a^2 + b^2 = c^2 \)</li>
+                        <li>Fractions: <code>\frac{numerator}{denominator}</code></li>
+                        <li>Square root: <code>\sqrt{x}</code></li>
+                        <li>Integrals: <code>\int_{a}^{b} f(x) dx</code></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Problem Page -->
+        <div id="add" class="page">
+            <div class="add-problem-form">
+                <h2 style="color: #667eea; margin-bottom: 20px;">Add New Problem</h2>
+                <form id="problemForm" onsubmit="addProblem(event)">
+                    <div class="form-group">
+                        <label for="title">Problem Title:</label>
+                        <input type="text" id="title" required placeholder="e.g., Pythagorean Theorem Application">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="difficulty">Difficulty:</label>
+                        <select id="difficulty" required>
+                            <option value="easy">Easy</option>
+                            <option value="medium">Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="problem">Problem Statement (LaTeX):</label>
+                        <textarea id="problem" required placeholder="Enter your problem using LaTeX notation, e.g., Find the value of \( x \) if \( x^2 = 25 \)"></textarea>
+                        <p class="helper-text">Use \( ... \) for inline math or \[ ... \] for display math</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="solution">Solution (LaTeX):</label>
+                        <textarea id="solution" required placeholder="Enter the solution with steps using LaTeX notation"></textarea>
+                        <p class="helper-text">Include detailed steps and explanations</p>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Add Problem</button>
+                </form>
+
+                <div id="preview" class="preview" style="display: none;">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">Preview:</h3>
+                    <div id="previewContent"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Browse All Problems Page -->
+        <div id="browse" class="page">
+            <div class="problem-container">
+                <h2 style="color: #667eea; margin-bottom: 20px;">All Problems</h2>
+                <div id="problemList" class="problem-list"></div>
+            </div>
+        </div>
+
+        <!-- Individual Problem Pages will be dynamically created here -->
+        <div id="problemPages"></div>
+    </div>
+
+    <script>
+        let problems = [];
+        let currentPage = 'home';
+
+        // Load problems from localStorage
+        function loadProblems() {
+            const stored = localStorage.getItem('mathProblems');
+            if (stored) {
+                problems = JSON.parse(stored);
+            } else {
+                // Add sample problems
+                problems = [
+                    {
+                        id: 1,
+                        title: "Quadratic Equation",
+                        difficulty: "medium",
+                        problem: "Solve for \\( x \\): \\[ x^2 - 5x + 6 = 0 \\]",
+                        solution: "We can factor this equation:\\n\\n\\[ x^2 - 5x + 6 = (x-2)(x-3) = 0 \\]\\n\\nTherefore, the solutions are:\\n\\[ x = 2 \\text{ or } x = 3 \\]"
+                    },
+                    {
+                        id: 2,
+                        title: "Pythagorean Theorem",
+                        difficulty: "easy",
+                        problem: "A right triangle has legs of length 3 and 4. Find the length of the hypotenuse \\( c \\).",
+                        solution: "Using the Pythagorean theorem \\( a^2 + b^2 = c^2 \\):\\n\\n\\[ 3^2 + 4^2 = c^2 \\]\\n\\[ 9 + 16 = c^2 \\]\\n\\[ 25 = c^2 \\]\\n\\[ c = 5 \\]"
+                    },
+                    {
+                        id: 3,
+                        title: "Derivative Challenge",
+                        difficulty: "hard",
+                        problem: "Find the derivative of \\( f(x) = x^3 \\sin(x) \\) using the product rule.",
+                        solution: "Using the product rule \\( (uv)' = u'v + uv' \\):\\n\\nLet \\( u = x^3 \\) and \\( v = \\sin(x) \\)\\n\\n\\[ f'(x) = (x^3)' \\sin(x) + x^3 (\\sin(x))' \\]\\n\\[ f'(x) = 3x^2 \\sin(x) + x^3 \\cos(x) \\]\\n\\[ f'(x) = x^2(3\\sin(x) + x\\cos(x)) \\]"
+                    }
+                ];
+                saveProblems();
+            }
+            renderBrowsePage();
+        }
+
+        function saveProblems() {
+            localStorage.setItem('mathProblems', JSON.stringify(problems));
+        }
+
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById(pageName).classList.add('active');
+            event.target.classList.add('active');
+            currentPage = pageName;
+
+            if (pageName === 'browse') {
+                renderBrowsePage();
+            }
+        }
+
+        function addProblem(event) {
+            event.preventDefault();
+            
+            const newProblem = {
+                id: Date.now(),
+                title: document.getElementById('title').value,
+                difficulty: document.getElementById('difficulty').value,
+                problem: document.getElementById('problem').value,
+                solution: document.getElementById('solution').value
+            };
+
+            problems.push(newProblem);
+            saveProblems();
+            
+            // Reset form
+            document.getElementById('problemForm').reset();
+            
+            // Show success message
+            alert('Problem added successfully!');
+            
+            // Render browse page
+            renderBrowsePage();
+        }
+
+        function renderBrowsePage() {
+            const listContainer = document.getElementById('problemList');
+            
+            if (problems.length === 0) {
+                listContainer.innerHTML = '<p style="text-align: center; color: #666;">No problems yet. Add your first problem!</p>';
+                return;
+            }
+
+            listContainer.innerHTML = problems.map(problem => `
+                <div class="problem-card" onclick="showProblemPage(${problem.id})">
+                    <h3>${problem.title}</h3>
+                    <span class="difficulty ${problem.difficulty}">${problem.difficulty.toUpperCase()}</span>
+                    <button class="delete-btn" onclick="event.stopPropagation(); deleteProblem(${problem.id})">Delete</button>
+                </div>
+            `).join('');
+        }
+
+        function showProblemPage(problemId) {
+            const problem = problems.find(p => p.id === problemId);
+            if (!problem) return;
+
+            // Create or update problem page
+            let problemPage = document.getElementById(`problem-${problemId}`);
+            
+            if (!problemPage) {
+                problemPage = document.createElement('div');
+                problemPage.id = `problem-${problemId}`;
+                problemPage.className = 'page';
+                document.getElementById('problemPages').appendChild(problemPage);
+            }
+
+            problemPage.innerHTML = `
+                <div class="problem-container">
+                    <button class="nav-btn" onclick="showPage('browse')" style="margin-bottom: 20px;">← Back to All Problems</button>
+                    <h2 style="color: #667eea; margin-bottom: 15px;">${problem.title}</h2>
+                    <span class="difficulty ${problem.difficulty}">${problem.difficulty.toUpperCase()}</span>
+                    
+                    <div class="problem-section">
+                        <h2>Problem</h2>
+                        <div class="math-content">
+                            ${problem.problem.replace(/\n/g, '<br>')}
+                        </div>
+                    </div>
+                    
+                    <div class="problem-section">
+                        <h2>Solution</h2>
+                        <div class="math-content solution">
+                            ${problem.solution.replace(/\n/g, '<br>')}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Hide all pages and show this one
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            problemPage.classList.add('active');
+
+            // Re-render MathJax for the new content
+            if (window.MathJax) {
+                MathJax.typesetPromise([problemPage]);
+            }
+        }
+
+        function deleteProblem(problemId) {
+            if (confirm('Are you sure you want to delete this problem?')) {
+                problems = problems.filter(p => p.id !== problemId);
+                saveProblems();
+                renderBrowsePage();
+                
+                // Remove the problem page if it exists
+                const problemPage = document.getElementById(`problem-${problemId}`);
+                if (problemPage) {
+                    problemPage.remove();
+                }
+            }
+        }
+
+        // Preview functionality (optional enhancement)
+        document.getElementById('problem')?.addEventListener('input', updatePreview);
+        document.getElementById('solution')?.addEventListener('input', updatePreview);
+
+        function updatePreview() {
+            const problem = document.getElementById('problem').value;
+            const solution = document.getElementById('solution').value;
+            
+            if (problem || solution) {
+                document.getElementById('preview').style.display = 'block';
+                document.getElementById('previewContent').innerHTML = `
+                    ${problem ? '<h4>Problem:</h4><div class="math-content">' + problem.replace(/\n/g, '<br>') + '</div>' : ''}
+                    ${solution ? '<h4>Solution:</h4><div class="math-content solution">' + solution.replace(/\n/g, '<br>') + '</div>' : ''}
+                `;
+                
+                if (window.MathJax) {
+                    MathJax.typesetPromise([document.getElementById('previewContent')]);
+                }
+            } else {
+                document.getElementById('preview').style.display = 'none';
+            }
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', () => {
+            loadProblems();
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        });
+    </script>
+</body>
+</html>
